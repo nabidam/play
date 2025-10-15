@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titans of Play: A Toy Industry Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        .flow-arrow::before {
+            content: '→';
+            position: absolute;
+            left: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #FF6B6B;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+            border-left: 4px solid #118AB2;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -11px;
+            top: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #FFD166;
+            border-radius: 50%;
+            border: 3px solid #118AB2;
+        }
+    </style>
+</head>
+<body class="text-[#073B4C]">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#073B4C] mb-2">Titans of Play</h1>
+            <p class="text-lg md:text-xl text-[#118AB2]">A Visual History of the World's Greatest Toy Companies</p>
+        </header>
+
+        <section id="intro" class="mb-16">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 text-center">
+                <p class="text-lg">For over a century, a handful of visionary companies have shaped childhood itself. They built more than just toys; they created systems of play, iconic characters, and enduring brands that have been passed down through generations. This is a look at their foundations, their groundbreaking ideas, and how they navigated failure to become the titans they are today.</p>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">A Legacy of Play: Company Founding Timeline</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <div class="relative">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-xl">1883</p>
+                        <p class="text-lg">Ravensburger is founded in Germany, beginning its legacy in quality puzzles and educational games.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-xl">1923</p>
+                        <p class="text-lg">The Hassenfeld brothers start a company that will one day become Hasbro, the home of story-driven brands.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-xl">1932</p>
+                        <p class="text-lg">The LEGO Group is born in a Danish workshop, initially creating wooden toys before inventing the iconic brick.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-xl">1945</p>
+                        <p class="text-lg">Mattel is founded, soon to revolutionize the doll market with the introduction of Barbie.</p>
+                    </div>
+                    <div class="timeline-item" style="border-left: 4px solid transparent;">
+                        <div class="timeline-dot"></div>
+                        <p class="font-bold text-xl">1988</p>
+                        <p class="text-lg">Melissa & Doug is founded, championing a return to classic, wooden, and imaginative toys.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="innovation-comparison" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Pillars of Innovation</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <p class="text-center mb-6 text-lg">Each company's success was built on a core, game-changing idea. This chart compares the relative impact of their foundational innovations, from creating interconnected systems to mastering brand storytelling.</p>
+                <div class="chart-container h-96 md:h-[450px]">
+                    <canvas id="innovationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="brand-strategy" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Blueprint for Success: Brand Strategy</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                 <p class="text-center mb-6 text-lg">Success in the toy industry requires more than one great idea. This visualization compares the giants across key strategic areas, showing how different approaches—from franchise building to a focus on craftsmanship—lead to market dominance.</p>
+                <div class="chart-container h-96 md:h-[450px]">
+                    <canvas id="strategyRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="failure-recovery" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">The Comeback Kids: Navigating Failure</h2>
+             <p class="text-center mb-8 text-lg">Even the biggest names have faced near-disaster. Their ability to identify the problem, pivot their strategy, and recover is a true testament to their resilience. Here's how two titans turned crisis into opportunity.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">LEGO's "Back to the Brick"</h3>
+                    <div class="space-y-4">
+                        <div class="bg-red-100 p-4 rounded-lg">
+                            <p><span class="font-bold">Problem:</span> Near bankruptcy from over-diversification and alienating core fans with overly simple sets.</p>
+                        </div>
+                        <div class="bg-yellow-100 p-4 rounded-lg flow-arrow">
+                            <p><span class="font-bold">Strategy:</span> Refocus on the core building experience, re-engage with the fan community, and secure high-value licenses like Star Wars.</p>
+                        </div>
+                        <div class="bg-green-100 p-4 rounded-lg flow-arrow">
+                             <p><span class="font-bold">Outcome:</span> A spectacular recovery, becoming one of the most powerful and beloved brands in the world.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Mattel's Barbie Reimagined</h3>
+                    <div class="space-y-4">
+                        <div class="bg-red-100 p-4 rounded-lg">
+                            <p><span class="font-bold">Problem:</span> Declining sales due to long-standing criticism of Barbie's lack of diversity and unrealistic body standards.</p>
+                        </div>
+                         <div class="bg-yellow-100 p-4 rounded-lg flow-arrow">
+                            <p><span class="font-bold">Strategy:</span> Launch a major brand overhaul introducing diverse body types, skin tones, and modern, aspirational careers.</p>
+                        </div>
+                        <div class="bg-green-100 p-4 rounded-lg flow-arrow">
+                             <p><span class="font-bold">Outcome:</span> Revitalized brand relevance, improved sales, and a renewed connection with a new generation of children and parents.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="deep-dive" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Company Deep Dive</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">The LEGO Group</h3>
+                    <p class="mb-4"><strong>Core Idea:</strong> The "System of Play," where every brick connects, fostering limitless creativity.</p>
+                    <p class="mb-4"><strong>Defining Moment:</strong> The 2000s "Back-to-the-Brick" strategy that saved the company from bankruptcy and redefined its modern identity.</p>
+                    <div class="mt-auto chart-container h-56">
+                        <canvas id="legoChart"></canvas>
+                    </div>
+                     <p class="text-center text-sm mt-2">Business Focus</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">Hasbro</h3>
+                    <p class="mb-4"><strong>Core Idea:</strong> Master of story-driven brands and acquiring powerful franchises like Transformers and Monopoly.</p>
+                    <p class="mb-4"><strong>Defining Moment:</strong> Coining the term "action figure" for G.I. Joe, which opened up a massive new market for boys' toys.</p>
+                    <div class="mt-auto chart-container h-56">
+                        <canvas id="hasbroChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm mt-2">Business Focus</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">Mattel</h3>
+                    <p class="mb-4"><strong>Core Idea:</strong> Building entire brand ecosystems, like Barbie's world and the Hot Wheels racing system.</p>
+                    <p class="mb-4"><strong>Defining Moment:</strong> The 2010s introduction of diverse Barbie dolls, a direct response to cultural shifts and criticism.</p>
+                    <div class="mt-auto chart-container h-56">
+                        <canvas id="mattelChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm mt-2">Business Focus</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">Ravensburger</h3>
+                    <p class="mb-4"><strong>Core Idea:</strong> A relentless focus on quality, craftsmanship, and educational, screen-free family entertainment.</p>
+                    <p class="mb-4"><strong>Defining Moment:</strong> Dominating the global jigsaw puzzle market by setting the standard for piece-fit and image quality.</p>
+                    <div class="mt-auto chart-container h-56">
+                        <canvas id="ravensburgerChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm mt-2">Business Focus</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col lg:col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">Melissa & Doug</h3>
+                    <p class="mb-4"><strong>Core Idea:</strong> A return to basics with simple, high-quality wooden toys that encourage open-ended, imaginative play.</p>
+                    <p class="mb-4"><strong>Defining Moment:</strong> Building a trusted brand with parents by prioritizing child development over licensed characters and trends.</p>
+                    <div class="mt-auto chart-container h-56">
+                        <canvas id="melissaDougChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm mt-2">Business Focus</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const wrapLabel = (label, maxLength = 16) => {
+        if (label.length <= maxLength) {
+            return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > maxLength) {
+                lines.push(currentLine.trim());
+                currentLine = '';
+            }
+            currentLine += word + ' ';
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    };
+    
+    const tooltipTitleCallback = (tooltipItems) => {
+        const item = tooltipItems[0];
+        let label = item.chart.data.labels[item.dataIndex];
+        return Array.isArray(label) ? label.join(' ') : label;
+    };
+
+    const sharedChartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#073B4C',
+                    font: {
+                        size: 14
+                    }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    title: tooltipTitleCallback
+                }
+            }
+        },
+        scales: {
+            y: {
+                ticks: { color: '#073B4C' },
+                grid: { color: '#e0e0e0' }
+            },
+            x: {
+                ticks: { color: '#073B4C' },
+                grid: { display: false }
+            }
+        }
+    };
+    
+    const colors = {
+        red: '#FF6B6B',
+        yellow: '#FFD166',
+        green: '#06D6A0',
+        blue: '#118AB2',
+        darkBlue: '#073B4C'
+    };
+
+    const innovationCtx = document.getElementById('innovationChart')?.getContext('2d');
+    if (innovationCtx) {
+        new Chart(innovationCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('LEGO: System of Play'),
+                    wrapLabel('Hasbro: Brand Storytelling'),
+                    wrapLabel('Mattel: Brand Ecosystems'),
+                    wrapLabel('Ravensburger: Quality Craftsmanship'),
+                    wrapLabel('M&D: Return to Basics')
+                ],
+                datasets: [{
+                    label: 'Innovation Impact Score (out of 10)',
+                    data: [10, 9, 8, 7, 8],
+                    backgroundColor: [colors.red, colors.blue, colors.yellow, colors.darkBlue, colors.green],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: { ...sharedChartOptions, indexAxis: 'y' }
+        });
+    }
+
+    const strategyRadarCtx = document.getElementById('strategyRadarChart')?.getContext('2d');
+    if (strategyRadarCtx) {
+        new Chart(strategyRadarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Brand Storytelling', 'System of Play', 'Licensed IP', 'Original IP', 'Adaptability'],
+                datasets: [
+                    {
+                        label: 'LEGO',
+                        data: [8, 10, 9, 7, 9],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: colors.red,
+                        pointBackgroundColor: colors.red,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: colors.red
+                    },
+                    {
+                        label: 'Hasbro',
+                        data: [10, 6, 10, 8, 8],
+                        backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                        borderColor: colors.blue,
+                        pointBackgroundColor: colors.blue,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: colors.blue
+                    },
+                    {
+                        label: 'Mattel',
+                        data: [9, 8, 7, 9, 7],
+                        backgroundColor: 'rgba(255, 209, 102, 0.2)',
+                        borderColor: colors.yellow,
+                        pointBackgroundColor: colors.yellow,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: colors.yellow
+                    }
+                ]
+            },
+            options: {
+                ...sharedChartOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e0e0e0' },
+                        grid: { color: '#e0e0e0' },
+                        pointLabels: {
+                            font: { size: 12 },
+                            color: '#073B4C'
+                        },
+                        ticks: {
+                            color: '#073B4C',
+                            backdropColor: 'rgba(255, 255, 255, 0.75)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const createDonutChart = (elementId, label1, data1, label2, data2, color1, color2) => {
+        const ctx = document.getElementById(elementId)?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [label1, label2],
+                    datasets: [{
+                        data: [data1, data2],
+                        backgroundColor: [color1, color2],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#073B4C', font: { size: 12 } } },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    }
+                }
+            });
+        }
+    };
+
+    createDonutChart('legoChart', 'Licensed IP', 65, 'Original IP (City, etc.)', 35, colors.red, colors.darkBlue);
+    createDonutChart('hasbroChart', 'Licensed IP (Marvel, etc.)', 55, 'Original IP (Transformers, etc.)', 45, colors.blue, colors.darkBlue);
+    createDonutChart('mattelChart', 'Original IP (Barbie, etc.)', 80, 'Licensed IP', 20, colors.yellow, colors.darkBlue);
+    createDonutChart('ravensburgerChart', 'Timeless Puzzles/Games', 90, 'Trend-based Products', 10, colors.darkBlue, colors.blue);
+    createDonutChart('melissaDougChart', 'Original Wooden Toys', 95, 'Other Materials', 5, colors.green, colors.darkBlue);
+});
+</script>
+</body>
+</html>
